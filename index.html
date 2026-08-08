@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <style data-critical>
+    @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url("/fonts/dm-sans-latin.woff2") format("woff2")}
+    :root{--ink:#0b0c0d;--paper:#fbfaf7;--white:#fff;--gold:#c99531;--gold-deep:#ad7610;--danger:#c43d3d;--container:1240px;--header-height:72px}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;font-family:"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}.container{width:min(calc(100% - 40px),var(--container));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:50;height:var(--header-height);background:rgba(11,12,13,.96);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:30px}.brand{color:var(--white);font-size:1.55rem;font-weight:600}.brand span,.gold{color:var(--gold)}
+    .hero{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 60%,var(--white) 60%,var(--white) 100%)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(360px,2fr);min-height:calc(100svh - var(--header-height))}
+    .hero-copy,.hero-form-wrap{display:flex;align-items:center}.hero-copy{color:var(--white)}.hero-form-wrap{background:var(--white)}
+    @media(max-width:860px){.container{width:min(calc(100% - 32px),var(--container))}.hero{background:var(--ink)}.hero-grid{display:block;min-height:auto}}
+    @media(max-width:600px){:root{--header-height:64px}.container{width:min(calc(100% - 24px),var(--container))}}
+  </style>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KBXLPWZJ');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ProfitRX helps UK renovation companies generate more qualified enquiries with better targeting, focused landing pages, lead tracking and follow-up.">
+  <meta name="theme-color" content="#0b0c0d">
+  <title>ProfitRX | Renovation Growth System</title>
+
+  <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KBXLPWZJ"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header class="site-header">
+    <div class="container nav" id="mainNav">
+      <a class="brand" href="#top" aria-label="ProfitRX home">Profit<span>RX</span></a>
+
+      <nav class="nav-links" id="mobile-nav-links" aria-label="Primary navigation">
+        <a href="#system">How It Works</a>
+        <a href="#case-study">Case Study</a>
+        <a href="#video">Video</a>
+        <a href="#founder">About</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--outline" href="#final-audit-form">Book a Call</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav-links">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-copy-inner">
+            <p class="eyebrow">For UK renovation companies spending £1,000+/month on ads</p>
+            <h1 class="hero-title" id="hero-title">How a London renovation company generated <span class="gold">8 qualified enquiries from £700 in Google Ads spend.</span></h1>
+            <p class="hero-subtitle">Watch the 90-second case study, then book a free audit to see where your own targeting, landing page and follow-up system can be improved.</p>
+            <div class="hero-actions">
+              <a class="btn btn--gold" href="#video">
+                Watch The Case Study
+                <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <p class="hero-proof-line"><strong>8 qualified enquiries</strong><span>•</span><strong>£700 ad spend</strong><span>•</span><strong>Real UK renovation client</strong></p>
+          </div>
+        </div>
+
+        <div class="hero-form-wrap">
+          <form class="audit-form-card js-audit-form" id="hero-audit-form" novalidate>
+            <h2 class="form-title">Book Your Free Growth Audit</h2>
+            <p class="form-subtitle">Tell us the basics. If there is a fit, we will take you to the booking calendar.</p>
+            <div class="form-alert" role="alert" aria-live="polite"></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="hero-name">Full name</label>
+                <input id="hero-name" name="name" type="text" autocomplete="name" placeholder="Your name" aria-describedby="hero-name-error" required>
+                <div class="field-error" id="hero-name-error" aria-live="polite"></div>
+              </div>
+              <div class="field">
+                <label for="hero-business">Business name</label>
+                <input id="hero-business" name="business" type="text" autocomplete="organization" placeholder="Business name" aria-describedby="hero-business-error" required>
+                <div class="field-error" id="hero-business-error" aria-live="polite"></div>
+              </div>
+              <div class="field field--full">
+                <label for="hero-email">Email address</label>
+                <input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.co.uk" aria-describedby="hero-email-error" required>
+                <div class="field-error" id="hero-email-error" aria-live="polite"></div>
+              </div>
+              <div class="field field--full">
+                <label for="hero-phone">Phone number</label>
+                <input id="hero-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your phone number" aria-describedby="hero-phone-error" required>
+                <div class="field-error" id="hero-phone-error" aria-live="polite"></div>
+              </div>
+              <div class="field field--full">
+                <label for="hero-area">Service area <span class="optional-label">optional</span></label>
+                <input id="hero-area" name="area" type="text" autocomplete="address-level2" placeholder="London, Surrey, Essex...">
+                <div class="field-error" aria-live="polite"></div>
+              </div>
+              <div class="field field--full">
+                <label for="hero-goals">Biggest growth problem <span class="optional-label">optional</span></label>
+                <textarea id="hero-goals" name="goals" placeholder="Poor lead quality, weak follow-up, low conversions..."></textarea>
+                <div class="field-error" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <button class="btn btn--gold form-submit" type="submit">
+              Continue To Booking
+              <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="form-note">No obligation. Your details stay private.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. IMMEDIATE CREDIBILITY -->
+    <section class="credibility" aria-label="Why renovation companies work with ProfitRX">
+      <div class="container credibility-grid">
+        <div class="credibility-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.1 8.5-7 10-3.9-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          Built specifically for UK renovation businesses
+        </div>
+        <div class="credibility-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a3 3 0 1 0 0-6M16 7a3 3 0 1 0 0-6M3 21v-2a5 5 0 0 1 5-5M21 21v-2a5 5 0 0 0-5-5"/><path d="M9 10h6"/></svg>
+          No shared leads
+        </div>
+        <div class="credibility-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M8 6V4h8v2M8 12h8"/></svg>
+          Done-for-you setup
+        </div>
+        <div class="credibility-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+          Every enquiry tracked
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 90 SECOND VSL -->
+    <section class="section section--white vsl-early" id="video" aria-labelledby="video-title">
+      <div class="container center-heading">
+        <p class="eyebrow">90 second case study</p>
+        <h2 class="section-title" id="video-title">See how we turned clicks into qualified enquiries.</h2>
+        <p class="section-copy">The short walkthrough shows what was broken, what we changed and how the new acquisition journey worked for A&amp;G Renovations.</p>
+
+        <div class="video-wrap">
+          <!-- Add your real video, poster and captions file. -->
+          <video controls playsinline preload="metadata" poster="/images/video/a-g-vsl-poster.webp">
+            <source src="/videos/a-g-case-study-vsl.mp4" type="video/mp4">
+            <track kind="captions" src="/videos/a-g-case-study-vsl-en.vtt" srclang="en" label="English" default>
+            Your browser does not support the video element.
+          </video>
+        </div>
+
+        <div class="client-proof-strip" aria-label="Verified A and G Renovations case study result">
+          <strong>A&amp;G Renovations, London</strong>
+          <span>8 qualified enquiries</span>
+          <span>£700 Google Ads spend</span>
+          <span>Real campaign, real client</span>
+        </div>
+        <!-- Add a verified client testimonial here when you have the client's exact approved words. Do not fabricate a quote. -->
+      </div>
+    </section>
+
+    <!-- 4. PROBLEM AGITATION -->
+    <section class="section section--paper" id="problems" aria-labelledby="problems-title">
+      <div class="container">
+        <div class="center-heading compact-heading">
+          <p class="eyebrow">Does this sound familiar?</p>
+          <h2 class="section-title" id="problems-title">Good renovation companies should not have to rely on hope for the next project.</h2>
+        </div>
+
+        <div class="agitation-grid">
+          <article class="agitation-card">
+            <span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+            <p>You are spending on Google Ads, but the phone is not ringing with the right people.</p>
+          </article>
+          <article class="agitation-card">
+            <span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18"/><path d="M8 13h8"/></svg></span>
+            <p>Your website gets clicks, but too few visitors turn into serious enquiries.</p>
+          </article>
+          <article class="agitation-card">
+            <span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>
+            <p>Leads arrive, but slow follow-up means homeowners move on to another contractor.</p>
+          </article>
+          <article class="agitation-card">
+            <span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/></svg></span>
+            <p>You cannot clearly see which marketing is producing opportunities and which is wasting money.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SIMPLE SYSTEM -->
+    <section class="section section--paper" id="system" aria-labelledby="system-title">
+      <div class="container">
+        <div class="center-heading">
+          <p class="eyebrow">Why renovation companies work with us</p>
+          <h2 class="section-title" id="system-title">A simpler system for getting more qualified renovation enquiries.</h2>
+          <p class="section-copy">We help renovation companies get found, convert more visitors and follow up faster without adding complexity to your day.</p>
+        </div>
+
+        <div class="outcome-grid">
+          <article class="outcome-card">
+            <span class="icon-ring" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>
+            </span>
+            <h3>Get found by the right homeowners</h3>
+            <p>Show up when people are actively searching for renovation services in your area.</p>
+          </article>
+          <article class="outcome-card">
+            <span class="icon-ring" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 9h18M8 5v4"/><path d="M10 13l4 4M14 13v4h-4"/></svg>
+            </span>
+            <h3>Turn more visits into enquiries</h3>
+            <p>Use focused landing pages that make it easy for serious prospects to get in touch.</p>
+          </article>
+          <article class="outcome-card">
+            <span class="icon-ring" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            </span>
+            <h3>Follow up before leads go cold</h3>
+            <p>Capture enquiries and respond quickly so more opportunities turn into booked calls.</p>
+          </article>
+        </div>
+
+        <div class="result-strip">
+          <div><strong>8 qualified enquiries</strong> <span>generated for a UK renovation business</span></div>
+          <a href="#case-study" class="btn btn--outline">See how it worked <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 4. CASE STUDY OPENER -->
+    <section class="section section--white" id="case-study" aria-labelledby="case-title">
+      <div class="container case-intro-grid">
+        <div>
+          <p class="eyebrow">Real client case study</p>
+          <h2 class="section-title" id="case-title">A real renovation business. A real system. <span class="gold">8 qualified enquiries.</span></h2>
+          <p class="section-copy">How we helped A&amp;G Renovations rebuild their Google acquisition system after poor targeting, low-intent traffic and no dedicated landing page.</p>
+
+          <div class="metric-grid" aria-label="A and G Renovations case study metrics">
+            <div class="metric"><strong>£700</strong><span>Google Ads spend</span></div>
+            <div class="metric"><strong>8</strong><span>Qualified enquiries</span></div>
+            <div class="metric"><strong>£120k</strong><span>Potential project value*</span></div>
+          </div>
+          <p class="disclaimer">*Based on 8 qualified enquiries at an estimated £15,000 project value each. Potential project value is not confirmed revenue.</p>
+        </div>
+
+        <figure class="media-frame media-frame--wide">
+          <!-- Replace with your real A&G bathroom landing page screenshot. Recommended export: 1600 x 1000 WebP. -->
+          <img src="/images/case-study/ag-case-study-opener.webp" width="1600" height="1000" alt="A and G Renovations bathroom landing page" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. BEFORE PROFITRX -->
+    <section class="section section--paper" aria-labelledby="before-title">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Before ProfitRX</p>
+          <h2 class="section-title" id="before-title">Lots of clicks. <span class="gold">Not enough real opportunities.</span></h2>
+          <p class="section-copy">A&amp;G Renovations were spending on Google Ads, but the traffic was not turning into enough qualified enquiries.</p>
+
+          <ul class="issue-list">
+            <li>
+              <span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+              <div><strong>Low-intent targeting</strong><span>Too much traffic from people who were not ready to renovate.</span></div>
+            </li>
+            <li>
+              <span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="7"/></svg></span>
+              <div><strong>Lots of clicks, few conversions</strong><span>Traffic was coming in, but serious enquiries were not.</span></div>
+            </li>
+            <li>
+              <span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span>
+              <div><strong>No focused destination</strong><span>There was no dedicated landing page built around the campaign intent.</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="media-frame media-frame--screen">
+          <!-- Replace with the real pre-optimisation Google Ads screenshot. Recommended export: 1600 x 900 WebP. -->
+          <img src="/images/case-study/google-ads-before.webp" width="1600" height="900" alt="Google Ads performance before ProfitRX improvements" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. GOOGLE BUSINESS PROFILE -->
+    <section class="section section--white" aria-labelledby="gbp-title">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Google Business Profile</p>
+          <h2 class="section-title" id="gbp-title">We got A&amp;G Renovations visible on Google again.</h2>
+          <p class="section-copy">Their Google Business Profile had been suspended. We worked through the reinstatement process and helped restore local visibility.</p>
+
+          <ul class="simple-list">
+            <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></span><div><strong>Suspension resolved</strong></div></li>
+            <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s6-4.7 6-11a6 6 0 1 0-12 0c0 6.3 6 11 6 11z"/><circle cx="12" cy="10" r="2"/></svg></span><div><strong>Local visibility restored</strong></div></li>
+            <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.1 8.5-7 10-3.9-1.5-7-5-7-10V6l7-3z"/></svg></span><div><strong>Stronger trust before the click</strong></div></li>
+          </ul>
+        </div>
+
+        <figure class="media-frame media-frame--profile" style="max-width: 560px; margin-inline: auto;">
+          <!-- Replace with the real restored Google Business Profile screenshot. Recommended export: 1000 x 1250 WebP. -->
+          <img src="/images/case-study/google-business-profile-restored.webp" width="1000" height="1250" alt="Restored A and G Renovations Google Business Profile" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. DEDICATED LANDING PAGE -->
+    <section class="section section--paper" aria-labelledby="landing-title">
+      <div class="container landing-grid">
+        <div>
+          <p class="eyebrow">Dedicated landing page</p>
+          <h2 class="section-title" id="landing-title">We built a landing page designed to convert.</h2>
+          <p class="section-copy">Instead of sending paid traffic to a general website, we created a focused bathroom renovation page with a clear message, strong trust signals and a simple path to enquire.</p>
+
+          <ul class="simple-list">
+            <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><div><strong>Clear bathroom-specific message</strong></div></li>
+            <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.1 8.5-7 10-3.9-1.5-7-5-7-10V6l7-3z"/></svg></span><div><strong>Trust built into the page</strong></div></li>
+            <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 9h18"/></svg></span><div><strong>Simple enquiry flow</strong></div></li>
+          </ul>
+        </div>
+
+        <div class="landing-gallery" aria-label="A and G Renovations landing page screenshots">
+          <!-- Use cropped WebP screenshots from the real landing page. Object position is top aligned. -->
+          <figure class="media-frame main-shot"><img src="/images/case-study/landing-hero.webp" width="1600" height="700" alt="A and G Renovations landing page hero" loading="lazy" decoding="async"></figure>
+          <figure class="media-frame sub-shot"><img src="/images/case-study/landing-form.webp" width="1200" height="900" alt="A and G Renovations landing page enquiry form" loading="lazy" decoding="async"></figure>
+          <figure class="media-frame sub-shot"><img src="/images/case-study/landing-trust.webp" width="1200" height="900" alt="A and G Renovations trust and accreditation section" loading="lazy" decoding="async"></figure>
+          <figure class="media-frame sub-shot"><img src="/images/case-study/landing-projects.webp" width="1200" height="900" alt="A and G Renovations bathroom projects section" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ADS IMPROVEMENTS -->
+    <section class="section section--white" aria-labelledby="ads-improvement-title">
+      <div class="container ads-improvement-grid">
+        <div>
+          <p class="eyebrow">Google Ads improvements</p>
+          <h2 class="section-title" id="ads-improvement-title">We rebuilt the campaign around better intent.</h2>
+          <p class="section-copy">Instead of chasing cheap clicks, we focused the campaign around higher-intent searches, clearer ad messaging and more relevant traffic.</p>
+
+          <ul class="simple-list">
+            <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v7l4 2"/></svg></span><div><strong>Higher-intent keywords</strong><span>Focused on homeowners who were closer to making a renovation decision.</span></div></li>
+            <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><div><strong>Stronger headlines</strong><span>Ad copy matched the service and the homeowner's search intent.</span></div></li>
+            <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div><strong>Better traffic quality</strong><span>More relevant clicks were sent into the dedicated landing page.</span></div></li>
+          </ul>
+        </div>
+
+        <figure class="media-frame media-frame--screen">
+          <!-- Replace with your real Google Ads keywords/headlines campaign screenshot. Recommended export: 1600 x 900 WebP. -->
+          <img src="/images/case-study/google-ads-improvements.webp" width="1600" height="900" alt="Google Ads campaign showing higher-intent keywords and stronger ad messaging" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 9. GOOGLE ADS RESULTS -->
+    <section class="section section--paper" aria-labelledby="ads-results-title">
+      <div class="container">
+        <div class="center-heading">
+          <p class="eyebrow">Google Ads results</p>
+          <h2 class="section-title" id="ads-results-title">Targeted Google Ads that generated real enquiries.</h2>
+          <p class="section-copy">After rebuilding the targeting and sending traffic to a dedicated landing page, A&amp;G Renovations generated 8 qualified enquiries from about £700 in ad spend.</p>
+        </div>
+
+        <figure class="media-frame media-frame--screen ads-result-media">
+          <!-- Replace with the real results screenshot. Recommended export: 1800 x 1013 WebP. -->
+          <img src="/images/case-study/google-ads-results.webp" width="1800" height="1013" alt="Google Ads campaign results for A and G Renovations" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 10. LEAD TRACKING AND FOLLOW-UP -->
+    <section class="section section--white" aria-labelledby="tracking-title">
+      <div class="container">
+        <div class="center-heading">
+          <p class="eyebrow">Lead tracking and follow-up</p>
+          <h2 class="section-title" id="tracking-title">Every enquiry was captured and followed up.</h2>
+          <p class="section-copy">We use GoHighLevel to track each lead, move it through the pipeline and trigger fast follow-up automatically.</p>
+        </div>
+
+        <figure class="media-frame media-frame--screen tracking-media">
+          <!-- Replace with a real GoHighLevel pipeline/workflow screenshot. Recommended export: 1800 x 1013 WebP. Blur client contact details before export. -->
+          <img src="/images/case-study/gohighlevel-pipeline.webp" width="1800" height="1013" alt="GoHighLevel renovation lead pipeline and follow-up workflow" loading="lazy" decoding="async">
+        </figure>
+        <p class="tracking-caption"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.1 8.5-7 10-3.9-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>No missed enquiries. No manual chasing.</p>
+      </div>
+    </section>
+
+    <!-- 11. LESSON -->
+    <section class="section section--paper" aria-labelledby="lesson-title">
+      <div class="container center-heading">
+        <p class="eyebrow">The lesson</p>
+        <h2 class="section-title" id="lesson-title">The ads were not the whole solution.</h2>
+        <p class="section-copy">Better enquiries came from fixing the whole journey, not just getting more clicks.</p>
+
+        <div class="lesson-flow" aria-label="ProfitRX renovation acquisition system">
+          <div class="lesson-card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 5v7l4 2"/></svg><p>Better targeting</p></div>
+          <div class="math-sign" aria-hidden="true">+</div>
+          <div class="lesson-card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4V5z"/></svg><p>Clearer message</p></div>
+          <div class="math-sign" aria-hidden="true">+</div>
+          <div class="lesson-card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18"/></svg><p>Dedicated landing page</p></div>
+          <div class="math-sign" aria-hidden="true">+</div>
+          <div class="lesson-card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><p>Faster follow-up</p></div>
+          <div class="math-sign" aria-hidden="true">=</div>
+          <div class="lesson-card is-result"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9"/><path d="M16 7h4v4"/></svg><p>More qualified opportunities</p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FOUNDER -->
+    <section class="section section--paper" id="founder" aria-labelledby="founder-title">
+      <div class="container founder-grid">
+        <figure class="media-frame founder-photo">
+          <!-- Replace with Shoaib Hassan's real portrait. Recommended export: 1000 x 1250 WebP. -->
+          <img src="/images/founder/shoaib-hassan.webp" width="1000" height="1250" alt="Shoaib Hassan, founder of ProfitRX" loading="lazy" decoding="async">
+        </figure>
+
+        <div class="founder-copy">
+          <p class="eyebrow">Founder</p>
+          <h2 class="section-title" id="founder-title">You run the renovation business. We build the system around it.</h2>
+          <p class="section-copy">Shoaib Hassan is based in London and has worked on the marketing side of renovation businesses. That experience showed him the same gap again and again: good contractors can deliver excellent bathrooms, kitchens and full renovations, but the journey from Google search to qualified enquiry is often weak. ProfitRX was built to fix that journey, from targeting and landing pages to tracking and follow-up.</p>
+
+          <div class="founder-points">
+            <ul class="simple-list">
+              <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s6-4.7 6-11a6 6 0 1 0-12 0c0 6.3 6 11 6 11z"/><circle cx="12" cy="10" r="2"/></svg></span><div><strong>Based in London, UK</strong></div></li>
+              <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4V5z"/></svg></span><div><strong>Hands-on renovation marketing experience</strong></div></li>
+              <li><span class="list-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v13H4zM8 6V4h8v2"/></svg></span><div><strong>Focused on the full customer journey, not isolated tactics</strong></div></li>
+            </ul>
+          </div>
+
+          <div class="founder-name">
+            <strong>Shoaib Hassan</strong><span>Founder, ProfitRX</span>
+            <!-- Replace the URL below with Shoaib's exact LinkedIn profile URL before launch. -->
+            <a class="founder-link" href="https://www.linkedin.com/" target="_blank" rel="noopener">Verify Shoaib on LinkedIn
+              <svg class="icon btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RISK REVERSAL AND QUALIFICATION -->
+    <section class="section section--white" id="fit" aria-labelledby="fit-title">
+      <div class="container">
+        <div class="center-heading compact-heading">
+          <p class="eyebrow">Before we work together</p>
+          <h2 class="section-title" id="fit-title">We only move forward when the business is a genuine fit.</h2>
+          <p class="section-copy">The audit is useful even if we do not work together. You will leave with clear next actions for your acquisition system.</p>
+        </div>
+
+        <div class="fit-grid">
+          <article class="risk-card">
+            <p class="eyebrow">3-fix audit promise</p>
+            <h3>Leave with at least three concrete fixes.</h3>
+            <p>If the call does not identify three useful actions, we will continue the review and send the remaining actions afterwards.</p>
+          </article>
+
+          <article class="fit-card">
+            <h3>This is a good fit if...</h3>
+            <ul>
+              <li>You already deliver renovation work and have completed projects to show.</li>
+              <li>You want a repeatable flow of qualified enquiries, not shared marketplace leads.</li>
+              <li>You have capacity to quote and serve new clients when enquiries arrive.</li>
+            </ul>
+          </article>
+
+          <article class="fit-card">
+            <h3>This is probably not a fit if...</h3>
+            <ul>
+              <li>You are brand new with no completed work or proof yet.</li>
+              <li>You want guaranteed revenue without improving the wider sales journey.</li>
+              <li>You do not have capacity to respond to and serve new enquiries.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBJECTION HANDLING -->
+    <section class="section section--paper" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="center-heading">
+          <p class="eyebrow">Objection handling</p>
+          <h2 class="section-title" id="faq-title">Questions? We have got straight answers.</h2>
+          <p class="section-copy">Here are the questions renovation business owners usually ask before working with us.</p>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-card">
+            <span class="icon-ring" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M15 6c0-2-1.5-3-3.5-3S8 4.2 8 6.3c0 4 6.8 2 6.8 6 0 2.2-1.6 3.7-4 3.7-2.1 0-3.8-1-4.8-2.7M5 20h11M6 9h8"/></svg></span>
+            <h3>What does it cost?</h3>
+            <p>Ongoing partnerships currently start from £800 per month. Final pricing depends on what the audit shows and what actually needs fixing.</p>
+            <details><summary>What is included in the audit?</summary><p>We review your lead sources, Google visibility, website or landing page, tracking, follow-up and the biggest gaps we would fix first.</p></details>
+          </article>
+
+          <article class="faq-card">
+            <span class="icon-ring" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>How long will it take to see results?</h3>
+            <p>The initial engagement is 90 days. Many renovation clients begin seeing meaningful traction in the second month, depending on budget, market and starting point.</p>
+            <details><summary>What happens in the first 30 days?</summary><p>We diagnose the current setup, rebuild the highest-priority parts and launch the improved acquisition journey.</p></details>
+          </article>
+
+          <article class="faq-card">
+            <span class="icon-ring" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v7l4 2"/></svg></span>
+            <h3>Is this just another Google Ads service?</h3>
+            <p>No. We build the wider system around targeting, message, landing page, tracking and follow-up. Your job is to handle your clients. We handle the acquisition system.</p>
+            <details><summary>Do I need to manage the ads?</summary><p>No. We manage the marketing system and explain the changes that matter to the business.</p></details>
+          </article>
+
+          <article class="faq-card">
+            <span class="icon-ring" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18"/></svg></span>
+            <h3>Do I need a website already?</h3>
+            <p>No. If your current website is not the right destination for paid traffic, we can build a focused landing page instead.</p>
+            <details><summary>Can you improve my current website?</summary><p>Yes, if that is the highest-impact solution. The audit determines what needs changing first.</p></details>
+          </article>
+
+          <article class="faq-card">
+            <span class="icon-ring" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M8 8a3 3 0 1 0 0-6M16 8a3 3 0 1 0 0-6M3 21v-2a5 5 0 0 1 5-5M21 21v-2a5 5 0 0 0-5-5"/></svg></span>
+            <h3>Will the leads be high quality?</h3>
+            <p>That is the goal. We improve targeting, message match, qualification and follow-up so the enquiries are more relevant, not simply more numerous.</p>
+            <details><summary>Do you guarantee a fixed number of leads?</summary><p>No. We do not promise fixed lead volumes or revenue because market conditions, budgets and sales performance vary.</p></details>
+          </article>
+
+          <article class="faq-card">
+            <span class="icon-ring" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+            <h3>What if my business is not the right fit?</h3>
+            <p>We will tell you. The audit is there to find the faults and decide whether there is a sensible system we can build together.</p>
+            <details><summary>How much involvement do you need from me?</summary><p>We need accurate business information, fast approvals and feedback on lead quality. Your main focus stays on quoting and serving clients.</p></details>
+          </article>
+
+          <article class="faq-card">
+            <span class="icon-ring" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span>
+            <h3>I have used a lead-gen agency before and got junk leads. How is this different?</h3>
+            <p>We do not buy or resell shared leads. We build your own acquisition journey around higher-intent searches, your message, your landing page and your follow-up process.</p>
+            <details><summary>Are the leads shared with other contractors?</summary><p>No. Enquiries generated through your own campaigns and pages go directly into your own pipeline.</p></details>
+          </article>
+
+          <article class="faq-card">
+            <span class="icon-ring" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M8 6V4h8v2M8 12h8"/></svg></span>
+            <h3>What is the contract length? Can I cancel?</h3>
+            <p>The initial engagement is 90 days. Any renewal, notice or exit terms are written clearly in the proposal before you commit.</p>
+            <details><summary>Why 90 days?</summary><p>It gives enough time to diagnose the current system, rebuild the important parts, collect useful campaign data and improve from real lead quality feedback.</p></details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL AUDIT CTA -->
+    <section class="section section--dark final-cta" id="final-audit-form" aria-labelledby="final-title">
+      <div class="container final-calendly">
+        <div class="final-heading center-heading">
+          <p class="eyebrow">Ready to see what is leaking?</p>
+          <h2 class="section-title" id="final-title">Book your <span class="gold">free growth audit.</span></h2>
+          <p class="section-copy">We will review your current setup, identify the biggest gaps and show you what we would change first.</p>
+        </div>
+
+        <!-- Calendly inline widget begin -->
+        <div class="calendly-shell">
+          <div class="calendly-inline-widget" data-url="https://calendly.com/admin-profitrx/30min" style="min-width:320px;height:700px;"></div>
+        </div>
+        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+        <!-- Calendly inline widget end -->
+      </div>
+    </section>
+  </main>
+
+  <a class="sticky-mobile-cta" href="#final-audit-form" aria-label="Book your free growth audit">
+    <span>Book Your Free Growth Audit</span>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>© <span id="year"></span> ProfitRX. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="mailto:hello@profitrx.co.uk">hello@profitrx.co.uk</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
