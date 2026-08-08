@@ -15,6 +15,10 @@ Create the production build with:
 npm run build
 ```
 
+## Lead email and conversion tracking
+
+Follow `TRACKING_SETUP.md` to deploy the included Google Apps Script email handler, connect its `/exec` URL through `VITE_APPS_SCRIPT_URL`, and configure the two confirmed Google Ads conversions in Google Tag Manager.
+
 ## Media files to add
 
 Add optimized WebP images to `public/images/` using the filenames already referenced in `index.html`:

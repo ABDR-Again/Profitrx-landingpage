@@ -1,5 +1,47 @@
 (() => {
-      const CALENDLY_URL = 'https://calendly.com/admin-profitrx/30min';
+      const FORM_ENDPOINT = (import.meta.env.VITE_APPS_SCRIPT_URL || '').trim();
+      const THANK_YOU_URL = '/thank-you-growth-audit-7k3m92/';
+      const CALENDLY_ORIGIN = 'https://calendly.com';
+      const processedCalendlyBookings = new Set();
+
+      function pushTrackingEvent(eventName, values = {}) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: eventName, ...values });
+      }
+
+      function createSubmissionId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return `lead-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function getCalendlyBookingId(payload) {
+        const uri = payload?.invitee?.uri || payload?.event?.uri || '';
+        return uri.split('/').filter(Boolean).pop() || createSubmissionId();
+      }
+
+      window.addEventListener('message', (messageEvent) => {
+        if (messageEvent.origin !== CALENDLY_ORIGIN) return;
+        if (messageEvent.data?.event !== 'calendly.event_scheduled') return;
+
+        const bookingId = getCalendlyBookingId(messageEvent.data.payload);
+        if (processedCalendlyBookings.has(bookingId)) return;
+
+        const storageKey = `profitrx_calendly_${bookingId}`;
+        try {
+          if (sessionStorage.getItem(storageKey)) return;
+          sessionStorage.setItem(storageKey, '1');
+        } catch {
+          // Tracking still works when browser storage is unavailable.
+        }
+
+        processedCalendlyBookings.add(bookingId);
+        pushTrackingEvent('calendly_booking_completed', {
+          calendly_booking_id: bookingId,
+          booking_source: 'inline_calendly'
+        });
+      });
 
       const nav = document.getElementById('mainNav');
       const toggle = document.querySelector('.menu-toggle');
@@ -67,12 +109,13 @@
         form.addEventListener('input', (event) => {
           if (event.target.matches('input, textarea')) setFieldError(event.target, '');
           const alert = form.querySelector('.form-alert');
-          if (alert) alert.classList.remove('is-visible');
+          if (alert) alert.classList.remove('is-visible', 'is-success');
         });
 
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
           event.preventDefault();
           const alert = form.querySelector('.form-alert');
+          const submitButton = form.querySelector('.form-submit');
 
           if (!validateForm(form)) {
             if (alert) {
@@ -84,22 +127,61 @@
             return;
           }
 
-          if (alert) {
-            alert.textContent = 'Looks good. Opening the booking calendar...';
-            alert.classList.add('is-visible', 'is-success');
+          if (!FORM_ENDPOINT || !FORM_ENDPOINT.startsWith('https://script.google.com/macros/s/')) {
+            if (alert) {
+              alert.textContent = 'The enquiry service is being configured. Please email hello@profitrx.co.uk for now.';
+              alert.classList.remove('is-success');
+              alert.classList.add('is-visible');
+            }
+            return;
           }
 
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: 'audit_form_completed', form_id: form.id });
+          const submissionId = createSubmissionId();
+          const payload = {
+            form_name: 'ProfitRX Growth Audit',
+            submission_id: submissionId,
+            name: form.elements.name.value.trim(),
+            business: form.elements.business.value.trim(),
+            email: form.elements.email.value.trim(),
+            phone: form.elements.phone.value.trim(),
+            area: form.elements.area.value.trim(),
+            goals: form.elements.goals.value.trim(),
+            website: form.elements.website.value.trim()
+          };
 
-          const name = encodeURIComponent(form.elements.name.value.trim());
-          const email = encodeURIComponent(form.elements.email.value.trim());
-          const separator = CALENDLY_URL.includes('?') ? '&' : '?';
-          const bookingUrl = `${CALENDLY_URL}${separator}name=${name}&email=${email}`;
+          form.setAttribute('aria-busy', 'true');
+          if (submitButton) submitButton.disabled = true;
+          if (alert) {
+            alert.textContent = 'Sending your request securely...';
+            alert.classList.remove('is-success');
+            alert.classList.add('is-visible');
+          }
 
-          window.setTimeout(() => {
-            window.location.href = bookingUrl;
-          }, 450);
+          try {
+            const response = await fetch(FORM_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload),
+              redirect: 'follow'
+            });
+            const result = await response.json();
+
+            if (!response.ok || result.status !== 'success') {
+              throw new Error('Form delivery was not confirmed.');
+            }
+
+            sessionStorage.setItem('profitrx_valid_lead_submission', '1');
+            sessionStorage.setItem('profitrx_lead_submission_id', submissionId);
+            window.location.assign(THANK_YOU_URL);
+          } catch {
+            if (alert) {
+              alert.textContent = 'We could not send your request. Please try again or email hello@profitrx.co.uk.';
+              alert.classList.remove('is-success');
+              alert.classList.add('is-visible');
+            }
+            form.removeAttribute('aria-busy');
+            if (submitButton) submitButton.disabled = false;
+          }
         });
       });
 
