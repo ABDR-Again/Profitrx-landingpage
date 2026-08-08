@@ -1,5 +1,5 @@
 (() => {
-      const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzNR6Glt5waEdFTFzUE51T2flj-NsxPj37bwnqtu3d0B6GiGuiM1c9aPQmqixPe9TXN/exec';
+      const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyPoYEZFp5960FizmwGlXit14F4Hwg7L1_kGOrW-SyWVuzn5yzDir8-2NgKpcWB7WJs/exec';
       const THANK_YOU_URL = '/thank-you-growth-audit-7k3m92/';
       const CALENDLY_ORIGIN = 'https://calendly.com';
       const processedCalendlyBookings = new Set();
