@@ -1,5 +1,5 @@
 const FORM_NAME = 'ProfitRX Growth Audit';
-const EMAIL_PROPERTY = 'NOTIFICATION_EMAIL';
+const NOTIFICATION_EMAIL = 'admin@profitrx.co.uk';
 const MAX_FIELD_LENGTH = 2000;
 
 function doGet() {
@@ -34,9 +34,8 @@ function doPost(e) {
       return jsonResponse_({ status: 'success' });
     }
 
-    const recipient = PropertiesService.getScriptProperties().getProperty(EMAIL_PROPERTY);
-    if (!recipient || !isValidEmail_(recipient)) {
-      throw new Error(`Set a valid ${EMAIL_PROPERTY} Script Property before deploying.`);
+    if (!isValidEmail_(NOTIFICATION_EMAIL)) {
+      throw new Error('Set a valid NOTIFICATION_EMAIL before deploying.');
     }
 
     const subjectBusiness = lead.business.replace(/[\r\n]+/g, ' ').slice(0, 100);
@@ -73,7 +72,7 @@ function doPost(e) {
       </div>`;
 
     MailApp.sendEmail({
-      to: recipient,
+      to: NOTIFICATION_EMAIL,
       replyTo: lead.email,
       name: 'ProfitRX Website',
       subject: subject,
@@ -93,13 +92,12 @@ function doPost(e) {
 }
 
 function testEmailConfiguration() {
-  const recipient = PropertiesService.getScriptProperties().getProperty(EMAIL_PROPERTY);
-  if (!recipient || !isValidEmail_(recipient)) {
-    throw new Error(`Add a valid ${EMAIL_PROPERTY} Script Property first.`);
+  if (!isValidEmail_(NOTIFICATION_EMAIL)) {
+    throw new Error('Set a valid NOTIFICATION_EMAIL first.');
   }
 
   MailApp.sendEmail({
-    to: recipient,
+    to: NOTIFICATION_EMAIL,
     name: 'ProfitRX Website',
     subject: 'ProfitRX form email test',
     body: 'Your ProfitRX Apps Script email configuration is working.'

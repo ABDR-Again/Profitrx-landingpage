@@ -1,5 +1,5 @@
 (() => {
-      const FORM_ENDPOINT = (import.meta.env.VITE_APPS_SCRIPT_URL || '').trim();
+      const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzNR6Glt5waEdFTFzUE51T2flj-NsxPj37bwnqtu3d0B6GiGuiM1c9aPQmqixPe9TXN/exec';
       const THANK_YOU_URL = '/thank-you-growth-audit-7k3m92/';
       const CALENDLY_ORIGIN = 'https://calendly.com';
       const processedCalendlyBookings = new Set();
@@ -124,15 +124,6 @@
             }
             const firstInvalid = form.querySelector('[aria-invalid="true"]');
             if (firstInvalid) firstInvalid.focus();
-            return;
-          }
-
-          if (!FORM_ENDPOINT || !FORM_ENDPOINT.startsWith('https://script.google.com/macros/s/')) {
-            if (alert) {
-              alert.textContent = 'The enquiry service is being configured. Please email hello@profitrx.co.uk for now.';
-              alert.classList.remove('is-success');
-              alert.classList.add('is-visible');
-            }
             return;
           }
 

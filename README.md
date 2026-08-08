@@ -17,7 +17,7 @@ npm run build
 
 ## Lead email and conversion tracking
 
-Follow `TRACKING_SETUP.md` to deploy the included Google Apps Script email handler, connect its `/exec` URL through `VITE_APPS_SCRIPT_URL`, and configure the two confirmed Google Ads conversions in Google Tag Manager.
+Follow `TRACKING_SETUP.md` to deploy the included Google Apps Script email handler and configure the two confirmed Google Ads conversions in Google Tag Manager. The production Apps Script `/exec` URL is connected directly in `main.js`.
 
 ## Media files to add
 

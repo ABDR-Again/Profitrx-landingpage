@@ -13,19 +13,12 @@ Do not use button clicks, form-submit attempts, Calendly page views, or Calendly
 
 1. Go to [script.google.com](https://script.google.com/) and create a new project named `ProfitRX Lead Email`.
 2. Replace the default script with the complete contents of `google-apps-script/Code.gs`.
-3. Open **Project Settings → Script properties** and add:
-   - Property: `NOTIFICATION_EMAIL`
-   - Value: the email address that should receive new enquiries.
-4. In the function selector, choose `testEmailConfiguration`, click **Run**, and approve the Mail permission. Confirm the test email arrives.
-5. Select **Deploy → New deployment → Web app**.
-6. Set **Execute as** to **Me** and **Who has access** to **Anyone**. Deploy and copy the production URL ending in `/exec`.
-7. In this website project, create `.env.local` and add:
-
-   ```env
-   VITE_APPS_SCRIPT_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
-   ```
-
-8. Rebuild and deploy the site. If you later change `Code.gs`, use **Deploy → Manage deployments → Edit → New version** so the production `/exec` URL receives the change.
+3. Confirm the script starts with `const NOTIFICATION_EMAIL = 'admin@profitrx.co.uk';`.
+4. Do not use `const EMAIL_PROPERTY = 'admin@profitrx.co.uk';`. The current script sends directly to `NOTIFICATION_EMAIL` and does not require Script Properties.
+5. In the function selector, choose `testEmailConfiguration`, click **Run**, and approve the Mail permission. Confirm the test email arrives at `admin@profitrx.co.uk`.
+6. Select **Deploy → Manage deployments**, edit the current web-app deployment, and select **New version**.
+7. Keep **Execute as** set to **Me** and **Who has access** set to **Anyone**, then deploy the new version.
+8. The production `/exec` URL is already connected directly in `main.js`; no `.env` file is used.
 
 The browser sends only the visible lead fields, a form identifier, a random submission ID, and a hidden spam-trap field. No Google click ID, UTM values, or Calendly payload is included in the email request.
 
